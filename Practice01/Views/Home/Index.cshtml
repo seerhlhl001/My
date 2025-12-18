@@ -1,0 +1,66 @@
+﻿@model ICollection<OrdersViewModel>
+
+@{
+    ViewData["Title"] = "訂單資料";
+}
+<div>
+    <input type="time" value="23:59:59.000" step="2">
+</div>
+<div>
+    <input type="time">
+</div>
+<div>
+    <div>
+        <a asp-action="Create" asp-controller="Home" class="btn btn-primary">新增</a>
+    </div>
+    <table class="table table-bordered table-striped table-hover">
+        <thead>
+            <tr>
+                <th>OrderID</th>
+                <th>CustomerID</th>
+                <th>EmployeeID</th>
+                <th>OrderDate</th>
+                <th>RequiredDate</th>
+                <th>ShippedDate</th>
+                <th>ShipCompanyName</th>
+                <th>Freight</th>
+                <th>ShipName</th>
+                <th>ShipAddress</th>
+                <th>ShipCity</th>
+                <th>ShipRegion</th>
+                <th>ShipPostalCode</th>
+                <th>ShipCountry</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in @Model)
+            {
+                <tr>
+                    <td>@order.OrderID</td>
+                    <td>@order.CustomerID</td>
+                    <td>@order.EmployeeID</td>
+                    <td>@order.OrderDate</td>
+                    <td>@order.RequiredDate</td>
+                    <td>@order.ShippedDate</td>
+                    <td>@order.ShipCompanyName</td>
+                    <td>@order.Freight</td>
+                    <td>@order.ShipName</td>
+                    <td>@order.ShipAddress</td>
+                    <td>@order.ShipCity</td>
+                    <td>@order.ShipRegion</td>
+                    <td>@order.ShipPostalCode</td>
+                    <td>@order.ShipCountry</td>
+                    <td>
+                        <a asp-action="Update" asp-controller="Home" asp-route-orderID="@order.OrderID" class="btn btn-primary">
+                            編輯訂單 @order.OrderID
+                        </a>
+                        <a asp-action="Delete" asp-controller="Home" asp-route-orderID="@order.OrderID" class="btn btn-danger">
+                            刪除訂單 @order.OrderID
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
